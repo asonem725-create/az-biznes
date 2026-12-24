@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+aimport React, { useState, useEffect, useMemo, useRef } from 'react';
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
@@ -59,14 +59,23 @@ import {
 // ==========================================
 // FIREBASE KONFİQURASİYASI (Mühit dəyişənləri)
 // ==========================================
-let firebaseConfig = {};
+const defaultFirebaseConfig = {
+  apiKey: "AIzaSyAq9PYrxUAk7vQagJDkTQSD0UxaVaTrGk8",
+  authDomain: "az-biznes-485i.firebaseapp.com",
+  projectId: "az-biznes-485i",
+  storageBucket: "az-biznes-485i.firebasestorage.app",
+  messagingSenderId: "157788900603",
+  appId: "1:157788900603:web:aca1e0d9cc9d990ffef45e",
+  measurementId: "G-NX7SCT1DVN"
+};
+
+let firebaseConfig = defaultFirebaseConfig;
 try {
-  firebaseConfig =
-    typeof __firebase_config !== 'undefined' && __firebase_config
-      ? JSON.parse(__firebase_config)
-      : {};
+  if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+    firebaseConfig = JSON.parse(__firebase_config);
+  }
 } catch (e) {
-  firebaseConfig = {};
+  firebaseConfig = defaultFirebaseConfig;
 }
 
 const hasFirebase = Boolean(firebaseConfig && firebaseConfig.apiKey);
